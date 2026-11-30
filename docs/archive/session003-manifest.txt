@@ -1,0 +1,9 @@
+Recovery HEAD: c05d1a19b3ed1a138ae2873351a0f9b0c6368a1d
+Branch: recovery/session003 (isolated, unrelated to original main)
+Original last reported main: 0e57b3a36c54a883b9ce2aff120dc286c51921ac (unverified raw history)
+Remote/PR/CI: none; GitHub 404; no repo creation tool
+npm test: 17/17; npm run build: PASS; python3 tests/browser.py: 7 PASS
+2e5d12ed9ce9110bfdb9b1c7326dd59360c52c6d2662e6a274060ab4edd6029e  /mnt/data/Common_Dream_M03_recovery.html
+b319cb39e6955bbbde8bfac865a53ac3f5d68f08b471fcb1dbd1bfc510440144  /mnt/data/Common_Dream_M03_recovery.git.bundle
+7bbb6a5b7a93cb4f086aff7aec42b51710cb85a463d50cb477e7738c2e65b61e  /mnt/data/Common_Dream_M03_recovery_source.zip
+c7be0fb7f5318e9916ea9487cf029018fdf7c23f41b352e1794b37df755feacc  /mnt/data/Common_Dream_Session003_HANDOFF.md

@@ -1,0 +1,1 @@
+const fs=require('node:fs');const shell=fs.readFileSync('src/shell.html','utf8');const out=shell.replace('/*ENGINE*/',()=>fs.readFileSync('src/engine.js','utf8')).replace('/*UI*/',()=>fs.readFileSync('src/ui.js','utf8'));fs.mkdirSync('dist',{recursive:true});fs.writeFileSync('dist/common-dream.html',out);console.log('Built standalone dist/common-dream.html');

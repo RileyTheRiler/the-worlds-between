@@ -1,7 +1,18 @@
 # Common Dream
 
-Working title: Common Dream. Repository: the-worlds-between.
+Working title: Common Dream. Repository: the-worlds-between. Public development authorized by the creative director on November 30, 2026. Source visibility is not an open-source license.
 
-Public development authorized by the creative director on November 30, 2026. This repository starts from the independently recovered Session 003 snapshot, not the original Session 001–002 Git ancestry. Original reported main: `0e57b3a36c54a883b9ce2aff120dc286c51921ac`; verified local recovery HEAD: `c05d1a19b3ed1a138ae2873351a0f9b0c6368a1d`. Preserve original and recovery bundles separately; do not force-push or claim the original ancestry was imported.
+## Run the experiment
+Open dist/common-dream.html locally in a browser. Both premises remain provisional. No API or runtime server required.
 
-The Long Table is a provisional offline experiment, not a finished game. Both narrative premises remain provisional. Read HANDOFF.md before changes. Human enjoyment and native engine export remain unverified. Public repository visibility does not constitute an open-source license.
+Development: Node.js 22, Python 3, Playwright and Chromium at /usr/bin/chromium.
+- npm test
+- npm run build
+- python3 tests/browser.py
+
+Read HANDOFF.md first, then CURRENT_STATE.md, AGENTS.md, DESIGN_GUARDRAILS.md, DECISION_LOG.md and docs/GDD_v1.0.md.
+
+## Provenance
+This is a new canonical development baseline, not original Session 001–002 Git ancestry. Original reported main: 0e57b3a36c54a883b9ce2aff120dc286c51921ac. Verified local recovery HEAD: c05d1a19b3ed1a138ae2873351a0f9b0c6368a1d. Eight imported build/source/test files have byte-identical Git blob hashes. The GDD is recovered readable text, not verified against original raw bytes. Preserve both original and recovery bundles independently. Do not force-push.
+
+The Long Table is a provisional mechanics experiment, not a finished game. Human enjoyment and native engine export remain unverified.

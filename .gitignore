@@ -1,0 +1,7 @@
+node_modules/
+__pycache__/
+*.pyc
+dist/desktop.png
+dist/mobile.png
+dist/test-save.json
+playtest-private/
