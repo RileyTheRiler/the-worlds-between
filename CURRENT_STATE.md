@@ -6,3 +6,7 @@ Version 0.3.0-recovery; gameplay unchanged. Eight imported runtime/build/test fi
 
 ## Session 005
 Offline 0.3.1 corrects flask dialogue. See docs/playtests/session005.md. Baseline main 72cbc05 passed CI before edits. The exact prior playable is archived under archive/v0.3.0-recovery. No human observations or M0 exit.
+
+## Session 006
+
+Offline 0.3.2 shows the final seated and standing survivors. See docs/playtests/session006.md for four matched routes. The exact previous build is archived in archive/v0.3.1. M0 remains open.

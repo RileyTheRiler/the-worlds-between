@@ -22,5 +22,31 @@ with sync_playwright() as pw:
     p=page();click(p,'Ask Alex to lend the flask at dusk (return by day 2 dusk)');with_download=p.expect_download();
     with with_download as d:click(p,'Export save')
     path=ART/'test-save.json';d.value.save_as(path);p.context.close();p=page();p.locator('#load').set_input_files(str(path));p.wait_for_function("document.getElementById('loan').innerText.includes('agreed')");wait(p);check(p,'#loan','on loan');p.context.close();path.unlink();print('PASS exported save resumes pending loan offline')
+    for route in ('trade', 'keep', 'claim only', 'claim and sit'):
+        p = page()
+        click(p, 'Take Dry cloth')
+        if route == 'trade':
+            click(p, 'Offer dry cloth for Alex’s flask')
+        else:
+            click(p, 'Ask Alex to lend the flask at dusk (return by day 2 dusk)')
+            if route.startswith('claim'):
+                click(p, 'Offer dry cloth for Adrian’s claim to Chair 1')
+        if not route.startswith('claim'):
+            wait(p)
+        wait(p, 3)  # First dusk through the start of day two.
+        if route != 'trade':
+            click(p, 'Return flask to Alex')
+        if route == 'claim and sit':
+            click(p, 'Sit on Chair 1')
+        wait(p, 4)
+        check(p, '#ending', 'Your chair claim: ' + ('Chair 1' if route.startswith('claim') else 'none'))
+        check(p, '#ending', 'Dry cloth: ' + {'trade':'Alex', 'keep':'You'}.get(route, 'Adrian'))
+        check(p, '#ending', 'Flask: ' + ('You' if route == 'trade' else 'Alex'))
+        adrian_chair = 'Chair 2' if route.startswith('claim') else 'Chair 1'
+        seated = ('You (Chair 1), ' if route == 'claim and sit' else '') + f'Adrian ({adrian_chair}), Alex (Chair 3)'
+        standing = 'Miriam' if route == 'claim and sit' else 'You, Miriam'
+        check(p, '#ending', f'Seated: {seated}. Standing: {standing}.')
+        p.context.close()
+        print('PASS second morning:', route)
     assert not errors,errors
     browser.close()
