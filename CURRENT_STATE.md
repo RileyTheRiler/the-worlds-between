@@ -10,3 +10,7 @@ Offline 0.3.1 corrects flask dialogue. See docs/playtests/session005.md. Baselin
 ## Session 006
 
 Offline 0.3.2 shows the final seated and standing survivors. See docs/playtests/session006.md for four matched routes. The exact previous build is archived in archive/v0.3.1. M0 remains open.
+
+## Session 007
+
+Offline 0.3.3 adds Wait one turn. On the opening charter turn Alex offers the flask with two actions left. Accept and wait again for delivery at dusk, or decline and Alex keeps it. These are scripted routes. See archive/v0.3.2 for the previous build.

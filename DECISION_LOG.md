@@ -7,3 +7,4 @@
 - First remote Actions regression suite passed at c632b5ddf89e51888779f173a8aff6038d7b3e3e, run 46492119312. Gameplay unchanged during repository recovery.
 - Session 005 retained the loan pending human evidence and corrected dialogue that contradicted the ongoing obligation and possession.
 - Session 006 exposed final occupancy in the ending after matched claim routes produced identical summaries despite different seating.
+- Session 007 added a single-round wait after a phase skip could show and expire an offer in the same action.

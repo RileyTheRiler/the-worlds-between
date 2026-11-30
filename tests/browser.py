@@ -48,5 +48,17 @@ with sync_playwright() as pw:
         check(p, '#ending', f'Seated: {seated}. Standing: {standing}.')
         p.context.close()
         print('PASS second morning:', route)
+    for accept in (True, False):
+        p = page()
+        click(p, 'Wait one turn')
+        check(p, '#clock', '2 actions left')
+        check(p, '#loan', 'Alex offers')
+        click(p, 'Accept Alex’s loan offer: return by day 2 dusk' if accept else 'Decline Alex’s loan offer')
+        click(p, 'Wait one turn')
+        check(p, '#clock', 'Dusk')
+        check(p, '#inventory', 'with you' if accept else 'with Alex')
+        wait(p)
+        assert not p.get_by_role('button', name='Wait one turn').is_visible()
+        p.context.close()
     assert not errors,errors
     browser.close()
