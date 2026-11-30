@@ -19,3 +19,16 @@ test('legacy schema migration retains history and objects',()=>{const s=fresh();
 test('narrative premises mechanically equivalent',()=>{const a=loan(fresh('charter')),b=loan(fresh('wedding'));day2(a);day2(b);give(a,'flask','alex');give(b,'flask','alex');finish(a);finish(b);a.premise=b.premise;assert.deepEqual(a,b);});
 test('no new salience channel for promises',()=>{const s=loan(fresh());assert.ok(s.events.filter(e=>e.action.startsWith('loan:')).every(e=>e.channel===null&&e.weight===0));});
 test('seeded route stress: 200 deterministic complete games, both premises',()=>{for(let seed=0;seed<200;seed++){const run=()=>{const s=fresh(seed%2?'charter':'wedding',seed);let r=seed+42;for(let i=0;!s.finished&&i<100;i++){r=(Math.imul(r,1664525)+1013904223)>>>0;let cs=C.commands(s).filter(c=>c.type!=='move');const c=cs[r%cs.length];assert.ok(C.dispatch(s,c));assert.ok(C.invariant(s),`seed ${seed}`);}assert.ok(s.finished,`seed ${seed}`);assert.equal(s.nights.length,2);return s;};assert.deepEqual(run(),run());}});
+
+test('flask conversation remembers the deadline and Miriam receiving the water',()=>{
+  const s=loan(fresh());
+  act(s,'talk',{a:'alex',topic:'flask'});
+  assert.match(read(s),/Tomorrow before dusk/);
+  day2(s);
+  act(s,'talk',{a:'alex',topic:'flask'});
+  assert.match(read(s),/Before dusk today/);
+  give(s,'flask','miriam');
+  act(s,'talk',{a:'miriam',topic:'flask'});
+  assert.match(read(s),/I’ve got the flask/);
+  assert.equal(s.loan.status,'playerBreach');
+});
