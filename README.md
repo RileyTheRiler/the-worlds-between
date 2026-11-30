@@ -12,7 +12,14 @@ Development: Node.js 22, Python 3, Playwright and Chromium at /usr/bin/chromium.
 
 Read HANDOFF.md first, then CURRENT_STATE.md, AGENTS.md, DESIGN_GUARDRAILS.md, DECISION_LOG.md and docs/GDD_v1.0.md.
 
+## Preserved builds
+- [Session 001 (v0.1.0)](archive/v0.1.0/common-dream.html)
+- [Session 002 (v0.2.0)](archive/v0.2.0/common-dream.html)
+- [Session 003 (v0.3.0-recovery)](dist/common-dream.html)
+
+Download the HTML files and open locally. Historical builds are not current release candidates.
+
 ## Provenance
-This is a new canonical development baseline, not original Session 001–002 Git ancestry. Original reported main: 0e57b3a36c54a883b9ce2aff120dc286c51921ac. Verified local recovery HEAD: c05d1a19b3ed1a138ae2873351a0f9b0c6368a1d. Eight imported build/source/test files have byte-identical Git blob hashes. The GDD is recovered readable text, not verified against original raw bytes. Preserve both original and recovery bundles independently. Do not force-push.
+This is a new canonical development baseline, not original Session 001–002 Git ancestry. Original reported main: 0e57b3a36c54a883b9ce2aff120dc286c51921ac. Verified local recovery HEAD: c05d1a19b3ed1a138ae2873351a0f9b0c6368a1d. Eight imported build/source/test files have byte-identical Git blob hashes. The complete GDD and both earlier playable HTML builds match the original manifest SHA-256 checksums. Preserve both original and recovery bundles independently. Do not force-push.
 
 The Long Table is a provisional mechanics experiment, not a finished game. Human enjoyment and native engine export remain unverified.

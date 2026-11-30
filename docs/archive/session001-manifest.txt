@@ -1,0 +1,10 @@
+Common Dream Session 001 — M0
+Local branch: main
+Commit: 1b14afa0c627f42d71474f3d58532d60ffd066d6
+Remote: none; proposed RileyTheRiler/common-dream returned 404; no remote CI.
+Node suite: 12/12; offline browser smoke: 2 viewport sizes, both premises.
+Native Windows export, human playtests, live provider: unverified/not performed.
+
+84e8edfaf9500b4a36bd5046f248a3126edfcce619a2a5a999c8f663bef316ed  /mnt/data/Common_Dream_M0.html
+f925361a621b51d2a3538aea4cd60c5faf1c5a510dd480a6ef8a08959029583c  /mnt/data/Common_Dream_M0_source.zip
+7ee8f6682fe63a17ecd39159ce744a9774c47f49d88549a47c88c93303ba9a57  /mnt/data/Common_Dream_M0.git.bundle
