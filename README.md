@@ -15,7 +15,11 @@ Read HANDOFF.md first, then CURRENT_STATE.md, AGENTS.md, DESIGN_GUARDRAILS.md, D
 ## Preserved builds
 - [Session 001 (v0.1.0)](archive/v0.1.0/common-dream.html)
 - [Session 002 (v0.2.0)](archive/v0.2.0/common-dream.html)
-- [Session 003 (v0.3.0-recovery)](dist/common-dream.html)
+- [Session 003 (v0.3.0-recovery)](archive/v0.3.0-recovery/common-dream.html)
+- [Session 005 (v0.3.1)](archive/v0.3.1/common-dream.html)
+- [Session 006 (v0.3.2)](archive/v0.3.2/common-dream.html)
+- [Session 007 (v0.3.3)](archive/v0.3.3/common-dream.html)
+- [Current build (v0.3.4)](dist/common-dream.html)
 
 Download the HTML files and open locally. Historical builds are not current release candidates.
 

@@ -14,3 +14,7 @@ Offline 0.3.2 shows the final seated and standing survivors. See docs/playtests/
 ## Session 007
 
 Offline 0.3.3 adds Wait one turn. On the opening charter turn Alex offers the flask with two actions left. Accept and wait again for delivery at dusk, or decline and Alex keeps it. These are scripted routes. See archive/v0.3.2 for the previous build.
+
+## Session 008 candidate
+
+0.3.4 corrects the unreachable assigned vote and Miriam's automatic relinquishment. Seed-1 normal route: Take Chair 2, Place Chair 2 at quiet, Post assigned seating rule. Prior version: 2 yes votes, no enacted rule, Miriam releases during dusk, Reserved tide. Candidate: 3 yes votes (Miriam supports a quiet seat), assigned rule, preserved occupied reservation, Partitioned tide. Explicit requests and a subsequent shared vote remain possible. UI shows reservation alongside occupant and vote outcome. Prior 0.3.3 build archived unchanged. Base e4ce12ffdaac1c0344b5ceea1931d7c097716b31 CI run 46522558138 passed. Check candidate CI separately. Human enjoyment and M0 exit remain unverified.
