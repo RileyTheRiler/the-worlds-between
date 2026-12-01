@@ -8,3 +8,5 @@
 - Session 005 retained the loan pending human evidence and corrected dialogue that contradicted the ongoing obligation and possession.
 - Session 006 exposed final occupancy in the ending after matched claim routes produced identical summaries despite different seating.
 - Session 007 added a single-round wait after a phase skip could show and expire an offer in the same action.
+
+- Session 008: confirmed the review's two seating defects through normal seed-1 commands, not direct state injection. Miriam supports assigned seating only while sitting quietly; Alex still declines; assigned reservation protects against her automatic dusk release, not explicit consent to release. Preserved the 3-vote threshold and unchanged shared vote policy. Expose rule outcome and occupied reservation in UI. Format touched vote code only; whole-engine formatting deferred to an isolated behavior-preserving change.

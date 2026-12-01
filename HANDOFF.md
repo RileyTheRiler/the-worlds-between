@@ -1,7 +1,6 @@
-# Session 007 — Common Dream 0.3.3
+# Session 008 — Common Dream 0.3.4 candidate
 
-Read CURRENT_STATE.md, DESIGN_GUARDRAILS.md, DECISION_LOG.md, docs/GDD_v1.0.md and the reciprocal commitments experiment. Open dist/common-dream.html offline. Compare the opening wait against archive/v0.3.2.
+Read CURRENT_STATE.md, AGENTS.md, DESIGN_GUARDRAILS.md, DECISION_LOG.md, docs/GDD_v1.0.md, docs/experiments/reciprocal-commitments.md, docs/playtests/session008.md and the tests. Verify main, candidate branch and CI before modifying. Archive v0.3.3 is the original previous build.
 
-## Continuation prompt
-
-Verify main and CI first. Explore assigned seating through normal commands. Check whether Miriam can choose a quiet chair and whether ratification would protect her place. Use that evidence before changing votes. Keep the flask placement and retrieval comparison pending. Preserve releases, test, inspect rendered gameplay and publish verified work. M0 remains open and enjoyment is unmeasured.
+## Continuation
+Confirm candidate CI and rendered seating route, merge only if checks pass. Check physical-device use and gather actual human gameplay evidence comparing versions, with original premise ambiguity and no added systems. Inspect loan flask placement and retrieval as the next proven-defect candidate. Entire-engine reformatting should be a separate behavior-preserving commit. M0 remains open. No paid APIs, native engine claim or hosted deployment.

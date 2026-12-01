@@ -32,3 +32,62 @@ test('flask conversation remembers the deadline and Miriam receiving the water',
   assert.match(read(s),/I’ve got the flask/);
   assert.equal(s.loan.status,'playerBreach');
 });
+
+function arrangeQuietAssigned(premise='charter'){
+  const s=fresh(premise);
+  act(s,'take',{id:'chair2'});
+  act(s,'place',{id:'chair2',z:'quiet'});
+  assert.equal(s.seats.miriam,'chair2');
+  act(s,'rule',{rule:'assigned'});
+  return s;
+}
+test('assigned rule fails without an actual quiet seat',()=>{
+  const s=fresh();
+  act(s,'rule',{rule:'assigned'});
+  act(s,'wait');
+  assert.equal(s.rule,null);
+  assert.equal(s.proposal.done,true);
+  assert.equal(s.proposal.votes.miriam,false);
+  assert.equal(s.proposal.votes.alex,false);
+});
+test('quiet assigned seat ratifies before the tide and survives both dusk turns in both premises',()=>{
+  for(const premise of ['charter','wedding']){
+    const s=arrangeQuietAssigned(premise);
+    assert.equal(s.phase,'dusk');
+    assert.equal(s.rule,'assigned');
+    assert.equal(s.proposal.done,true);
+    assert.equal(s.proposal.votes.miriam,true);
+    assert.equal(s.proposal.votes.alex,false);
+    assert.equal(s.reservations.chair2,'miriam');
+    assert.equal(s.nights.length,0);
+    for(let i=0;i<2;i++){
+      assert.ok(!C.commands(s).some(c=>c.type==='take'&&c.id==='chair2'));
+      act(s,'wait');
+      assert.equal(s.seats.miriam,'chair2');
+      assert.equal(s.reservations.chair2,'miriam');
+      assert.equal(C.zone(s,'chair2'),'quiet');
+    }
+    assert.equal(s.phase,'night');
+    assert.equal(s.nights[0].result,'partitioned');
+    assert.ok(!s.events.some(e=>e.actor==='miriam'&&e.action==='release'&&e.target==='chair2'));
+    finish(s);
+  }
+});
+test('assigned quiet reservation survives save/resume but can be explicitly relinquished',()=>{
+  const s=arrangeQuietAssigned();
+  const loaded=C.migrate(JSON.parse(JSON.stringify(s)));
+  assert.deepEqual(loaded,s);
+  act(loaded,'askRelease',{a:'miriam',id:'chair2'});
+  assert.notEqual(loaded.reservations.chair2,'miriam');
+  assert.ok(loaded.events.some(e=>e.actor==='miriam'&&e.action==='release'&&e.target==='chair2'));
+  assert.equal(s.reservations.chair2,'miriam');
+});
+test('a later shared vote can remove the quiet reservation',()=>{
+  const s=day2(arrangeQuietAssigned());
+  act(s,'rule',{rule:'communal'});
+  act(s,'wait');
+  assert.equal(s.rule,'communal');
+  assert.equal(s.proposal.done,true);
+  assert.notEqual(s.reservations.chair2,'miriam');
+  finish(s);
+});
